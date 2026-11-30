@@ -260,6 +260,7 @@ run_build_development_environment() {
   # THE LATEST NODE, New cool way I found... (I think... this will work with.... Fedora/RHEL/ROCKY too?)
   curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -
   sudo apt-get install -y nodejs
+  dnf install -y nodejs # because rocky APP repo by default has it! then you can do "npx vite --host" to run on 0.0.0.0 or whatever.
 
   new_password="P@ssw0rd"
   set new_password P@ssw0rd
