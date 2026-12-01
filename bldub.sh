@@ -262,6 +262,11 @@ run_build_development_environment() {
   sudo apt-get install -y nodejs
   dnf install -y nodejs # because rocky APP repo by default has it! then you can do "npx vite --host" to run on 0.0.0.0 or whatever.
 
+  echo "Installing mdview to serve out md files from your notes...
+  this is done via: pip install md-viewer-py 
+  this is servdvia: mdview --host 0.0.0.0 --readonly"
+  pip3 install md-viewer-py --break-system-packages
+
   new_password="P@ssw0rd"
   set new_password P@ssw0rd
   echo Launching... "$user:$new_password"
