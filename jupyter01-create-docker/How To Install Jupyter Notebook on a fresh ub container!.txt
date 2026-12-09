@@ -1,0 +1,395 @@
+sudo apt update && sudo apt upgrade -y
+sudo apt install python3-pip python3-venv -y
+
+
+mkdir ~/jupyter-project && cd ~/jupyter-project
+python3 -m venv jupyter-env
+source jupyter-env/bin/activate
+
+pip install --upgrade pip
+pip install notebook
+
+jupyter notebook password
+sudo ufw allow 8888/tcp
+jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+
+
+
+@@@@@@@@@@@@@
+@@@@@@@@@@@@@
+@@@@@@@@@@@@@
+
+Then make a few notebook samples where i can do this:
+
+import leafmap
+
+# Create a map centered on your area of interest
+m = leafmap.Map(center=[42.82, 141.65], zoom=12)
+
+# Add your custom XYZ tile server
+m.add_tile_layer(
+    url="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    name="My Custom Tiles",
+    attribution="Homelab Tile Server",
+    opacity=1.0,
+)
+
+# Display the map
+m
+
+
+
+
+
+
+another one for...
+from ipyleaflet import LayersControl, Map, TileLayer
+
+m = Map(center=(42.82, 141.65), zoom=12)
+
+custom_tiles = TileLayer(
+    url="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    name="Homelab Layer",
+    attribution="Local",
+)
+
+m.add(custom_tiles)
+m.add(LayersControl())
+m
+
+
+
+
+anodhter one for........
+
+
+import contextily as cx
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+# Load your vector data and reproject to Web Mercator (EPSG:3857)
+gdf = gpd.read_file("your_data.geojson").to_crs(epsg=3857)
+
+ax = gdf.plot(figsize=(10, 10), alpha=0.5, edgecolor="k")
+
+# Add your XYZ URL as the basemap
+cx.add_basemap(
+    ax, source="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png"
+)
+
+plt.show()
+
+
+
+
+
+
+and another one with........
+import folium
+
+# Initialize the map (set tiles=None if you ONLY want your custom tiles)
+m = folium.Map(location=[42.82, 141.65], zoom_start=12, tiles="OpenStreetMap")
+
+# Add your custom XYZ tile layer
+folium.TileLayer(
+    tiles="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    attr="Homelab Tile Server",
+    name="My Custom Layer",
+    overlay=True,  # Set False if it's a base map
+    control=True,
+).add_to(m)
+
+# Add a layer switcher in the top-right corner
+folium.LayerControl().add_to(m)
+m
+
+
+
+
+and another one with..........
+from maplibre import Layer, LayerType, Map, MapOptions
+from maplibre.sources import RasterTileSource
+
+# Define your XYZ raster source
+tile_source = RasterTileSource(
+    tiles=["http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png"],
+    tile_size=256,
+    attribution="Homelab",
+)
+
+# Create the map and add the raster layer
+m = Map(MapOptions(center=(141.65, 42.82), zoom=12))  # Note: (lon, lat) order!
+m.add_layer(Layer(id="homelab-tiles", type=LayerType.RASTER, source=tile_source))
+m
+
+
+
+
+
+
+
+
+and another one with............
+
+import pydeck as pdk
+
+tile_layer = pdk.Layer(
+    "TileLayer",
+    data="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    min_zoom=0,
+    max_zoom=19,
+    tile_size=256,
+)
+
+view_state = pdk.ViewState(
+    latitude=42.82, longitude=141.65, zoom=12, pitch=45  # Tilt the map in 3D
+)
+
+pdk.Deck(layers=[tile_layer], initial_view_state=view_state)
+
+
+
+
+
+
+and another one with..........
+import geopandas as gpd
+from lonboard import BitmapTileLayer, Map, PolygonLayer
+
+# 1. Your custom XYZ basemap layer
+basemap = BitmapTileLayer(
+    data="http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    tile_size=256,
+)
+
+# 2. Optional: Add a huge GeoDataFrame on top
+# gdf = gpd.read_parquet("huge_dataset.parquet")
+# vector_layer = PolygonLayer.from_geopandas(gdf, get_fill_color=[255, 0, 0, 120])
+
+m = Map(layers=[basemap])  # Pass [basemap, vector_layer] if adding data
+m
+
+
+
+
+and another one with........
+import geoviews as gv
+import geoviews.tile_sources as gts
+
+gv.extension("bokeh")
+
+# Wrap your XYZ URL as a tile source
+custom_tiles = gv.WMTS(
+    "http://<your-tile-server-ip>:<port>/tiles/{z}/{x}/{y}.png",
+    name="Homelab Tiles",
+)
+
+# Set plot dimensions and view
+custom_tiles.opts(width=800, height=500, xlim=(141.5, 141.8), ylim=(42.7, 42.9))
+
+
+
+
+
+
+
+
+@@@@@@@@@@@@@
+@@@@@@@@@@@@@
+@@@@@@@@@@@@@
+
+Then the below script to try other cool stuff like folumn or gropasndanss... with mapbox..
+
+
+#!/usr/bin/env bash
+# ==========================================
+# 1. Core geospatial and vector data
+# ==========================================
+pip install geopandas
+pip install folium
+pip install movingpandas
+pip install shapely
+pip install pyogrio
+pip install fiona
+pip install pyproj
+pip install GDAL
+pip install mapclassify
+pip install geojson
+pip install geomet
+# ==========================================
+# 2. Raster data and raster tile processing
+# ==========================================
+pip install rasterio
+pip install rioxarray
+pip install xarray
+pip install netCDF4
+pip install rasterstats
+pip install rio-cogeo
+pip install localtileserver
+pip install rio-tiler
+pip install titiler
+pip install pystac
+pip install pystac-client
+pip install planetary-computer
+
+# ==========================================
+# 3. Tile maps, XYZ, WMTS, vector tiles
+# ==========================================
+
+pip install xyzservices
+pip install contextily
+pip install mercantile
+pip install mapbox-vector-tile
+pip install pmtiles
+pip install morecantile
+pip install supermorecado
+
+# ==========================================
+# 4. Interactive Jupyter maps
+# ==========================================
+
+pip install folium
+pip install ipyleaflet
+pip install leafmap
+pip install geemap
+pip install ipywidgets
+pip install anywidget
+pip install ipyevents
+pip install ipyvuetify
+pip install ipyvue
+
+# ==========================================
+# 5. Mapbox GL / MapLibre GL
+# ==========================================
+
+pip install mapboxgl
+pip install maplibre
+
+# ==========================================
+# 6. Deck.gl, GPU maps and large vector maps
+# ==========================================
+
+pip install lonboard
+pip install pydeck
+pip install keplergl
+pip install geoarrow-pyarrow
+pip install geoarrow-pandas
+pip install geoarrow-types
+
+# ==========================================
+# 7. CARTO and geospatial visualization
+# ==========================================
+
+pip install carto
+pip install plotly
+pip install bokeh
+pip install panel
+pip install holoviews
+pip install geoviews
+pip install hvplot
+pip install datashader
+pip install geoplot
+
+# ==========================================
+# 8. Cartography and static maps
+# ==========================================
+
+pip install cartopy
+pip install matplotlib
+pip install seaborn
+pip install palettable
+pip install cmocean
+pip install adjustText
+
+# ==========================================
+# 9. Spatial analysis and geographic processing
+# ==========================================
+
+pip install osmnx
+pip install networkx
+pip install momepy
+pip install libpysal
+pip install esda
+pip install rasterstats
+pip install h3
+pip install duckdb
+pip install duckdb-engine
+pip install spatialpandas
+pip install dask-geopandas
+
+# ==========================================
+# 10. Large datasets and columnar storage
+# ==========================================
+
+pip install pandas
+pip install polars
+pip install pyarrow
+pip install dask
+pip install fastparquet
+pip install vaex
+pip install zarr
+pip install fsspec
+pip install s3fs
+
+# ==========================================
+# 11. Jupyter Notebook and JupyterLab
+# ==========================================
+
+pip install jupyter
+pip install jupyterlab
+pip install notebook
+pip install ipykernel
+pip install jupyter-server
+pip install jupyterlab-widgets
+pip install widgetsnbextension
+pip install jupyter-server-proxy
+pip install voila
+pip install nbclassic
+pip install nbformat
+pip install nbconvert
+pip install jupyterlab-git
+pip install jupytext
+pip install ipympl
+pip install ipycanvas
+
+# ==========================================
+# 12. Visualization and dashboard support
+# ==========================================
+
+pip install streamlit
+pip install streamlit-folium
+pip install shiny
+pip install shinywidgets
+pip install solara
+pip install panel
+
+# ==========================================
+# 13. Geospatial file formats and utilities
+# ==========================================
+
+pip install laspy
+pip install pyogrio
+pip install pyshp
+pip install openpyxl
+pip install xlrd
+pip install sqlalchemy
+pip install psycopg2-binary
+
+
+
+# Extra struff i added because i think we need cartodb ANNNND MAPBOX gl, stuff
+
+
+pip install supermorecado
+
+pip install pydeck-carto
+pip install carto-auth
+pip install carto
+
+
+
+echo "All requested package downloads completed."
+
+
+
+
