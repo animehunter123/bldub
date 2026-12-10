@@ -1149,6 +1149,28 @@ Script complete.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   # extra bldub for vi workaround...
   cp /usr/bin/vi /usr/bin/vi.orig
   cp /usr/bin/vim /usr/bin/vim.orig
