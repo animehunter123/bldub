@@ -380,6 +380,8 @@ sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 sudo systemctl --now enable docker
 sudo usermod -a -G docker $(whoami)
 sudo usermod -a -G docker lmadmin
+sudo dnf -y bzip2         # For bzcat
+sudo apt install -y bzip2 # For bzcat
 
 
   # Pip Installs for Flask Coding Projects
