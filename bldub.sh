@@ -374,6 +374,14 @@ run_build_development_environment() {
   sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
   sudo systemctl enable --now docker
 
+# Do the same for rocky AS WELL!
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl --now enable docker
+sudo usermod -a -G docker $(whoami)
+sudo usermod -a -G docker lmadmin
+
+
   # Pip Installs for Flask Coding Projects
   yes | sudo apt install -y sqlite3
   pip3 install requests autopep8 flask flask_sqlalchemy flask_admin flask_cors wtforms flask_migrate flask_wtf flask_socketio flask_login virtualenv email_validator --break-system-packages
