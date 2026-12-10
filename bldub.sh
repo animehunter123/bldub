@@ -699,6 +699,56 @@ resize-overlay = never
     chown -R $i:$i /home/$i/.config/ghostty
   done
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   ################################################################################
   ################################################################################
   ################################################################################
@@ -771,6 +821,7 @@ NOTE:
   curl -sSL https://dioxus.dev/install.sh | bash
   rustup toolchain install stable
   rustup target add wasm32-unknown-unknown
+  rustup target add x86_64-unknown-linux-musl # to remove glibc dependency!!!
   # Added these libraries to allow building dioxus gui apps (This worked to make a dx via WSL YEAHHH!!!)
   apt install -y libgtk-3-dev libsoup2.4-dev build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev
 
@@ -1076,6 +1127,27 @@ Script complete.
   ################################################################
   ################################################################
   ################################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   # extra bldub for vi workaround...
   cp /usr/bin/vi /usr/bin/vi.orig
