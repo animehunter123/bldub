@@ -1115,11 +1115,11 @@ NOW#1: To get additional modules from Cargo.toml in namar/souj cd into those dir
 
 NOW#2: To backup NVIM+RUST (SAME FILE FOR LMADMIN/ROOT **no need to RUN TWICE, just cp to lmadmin and chown!), use: 
 cd ~
-tar cvfpz lazyvim_v0.12.X_ROOT_with_rust_baseline.tar.gz ./nvim-linux-x86_64.appimage ./.config/nvim/ ./.local/share/nvim ./.local/state/nvim ./.cache/nvim/ ./.fzf/ ./.fzf.bash/ ./.fzf.fish/ ./.cargo/ ./.rustup/ 
+tar cvfpz lazyvim_v0.13.X_HOMEPROFILE_with_rust_baseline.tar.gz ./nvim-linux-x86_64.appimage ./.config/nvim/ ./.local/share/nvim ./.local/state/nvim ./.cache/nvim/ ./.fzf/ ./.fzf.bash/ ./.fzf.fish/ ./.cargo/ ./.rustup/ 
 
 NOW#3: Then backup to your nas, I guess (WITH THE APPIMAGE) with 2 SCPs:
-scp lazyvim_v0.12.X_ROOTPROFILE_with_rust_baseline.tar.gz  root@lm-docker01.lm.local:/mnt/OrioleNAS-Data/software/Nvim/lazyvim_0.12.1_rocky9/
-scp nvim-linux-x86_64.appimage root@lm-docker01.lm.local:/mnt/OrioleNAS-Data/software/Nvim/lazyvim_0.12.1_rocky9/
+scp nvim-linux-x86_64.appimage root@192.168.0.99:/mnt/nas.ln/software/Nvim/lazyvim_0.13.X_rocky10/
+scp lazyvim_v0.13.X_HOMEPROFILE_with_rust_baseline.tar.gz  root@192.168.0.99:/mnt/nas.ln/software/Nvim/lazyvim_0.13.X_rocky10/
 ######################################################
 
 Script complete.
@@ -1132,6 +1132,8 @@ Script complete.
   ################################################################
   ################################################################
   ################################################################
+
+
 
 
 
