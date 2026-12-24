@@ -1120,6 +1120,13 @@ tar cvfpz lazyvim_v0.13.X_HOMEPROFILE_with_rust_baseline.tar.gz ./nvim-linux-x86
 NOW#3: Then backup to your nas, I guess (WITH THE APPIMAGE) with 2 SCPs:
 scp nvim-linux-x86_64.appimage root@192.168.0.99:/mnt/nas.ln/software/Nvim/lazyvim_0.13.X_rocky10/
 scp lazyvim_v0.13.X_HOMEPROFILE_with_rust_baseline.tar.gz  root@192.168.0.99:/mnt/nas.ln/software/Nvim/lazyvim_0.13.X_rocky10/
+
+NOW#4: 
+On Dest, install dev tools:
+sudo apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential gcc g++ make cmake ninja-build pkg-config libc6-dev
+sudo pacman -Syu --noconfirm --needed base-devel gcc clang make cmake ninja pkgconf
+sudo dnf group install -y "Development Tools" && sudo dnf install -y gcc gcc-c++ clang make cmake ninja-build pkgconf-pkg-config glibc-devel kernel-headers
+... THEN, untar it to -C ~, and copy nvim.appimage to /bin as nvim/n/vi/vim and bak to vi.old/vim.old.
 ######################################################
 
 Script complete.
@@ -1132,6 +1139,9 @@ Script complete.
   ################################################################
   ################################################################
   ################################################################
+
+
+
 
 
 
