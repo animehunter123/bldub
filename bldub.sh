@@ -1127,6 +1127,8 @@ sudo apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y
 sudo pacman -Syu --noconfirm --needed base-devel gcc clang make cmake ninja pkgconf
 sudo dnf group install -y "Development Tools" && sudo dnf install -y gcc gcc-c++ clang make cmake ninja-build pkgconf-pkg-config glibc-devel kernel-headers
 ... THEN, untar it to -C ~, and copy nvim.appimage to /bin as nvim/n/vi/vim and bak to vi.old/vim.old.
+
+# Now neovim0.13 has multicursor:  Q or Alt+Click ; AND ALSO: zq* = Ctrl+D_vscode!!!
 ######################################################
 
 Script complete.
@@ -1139,6 +1141,9 @@ Script complete.
   ################################################################
   ################################################################
   ################################################################
+
+
+
 
 
 
